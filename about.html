@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Editorial Photographer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;600&display=swap');
+        
+        :root { --accent: #b8945f; }
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: #fff; overflow-x: hidden; }
+        .serif { font-family: 'Bodoni Moda', serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+        /* Smooth Reveal for Text */
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* Work Section Hover Effect */
+        .work-card img {
+            transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .work-card:hover img { transform: scale(1.1) rotate(1deg); }
+        
+        .work-overlay {
+            background: linear-gradient(0deg, rgba(10,10,10,0.8) 0%, rgba(10,10,10,0) 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .work-card:hover .work-overlay { opacity: 1; }
+
+        /* Header Accent Underline */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Noise Texture for Professional Look */
+        .noise {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05; pointer-events: none; z-index: 9999;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 2px;
+            filter: grayscale(0.2) contrast(1.1);
+            transition: filter 0.5s ease;
+        }
+        .video-container:hover {
+            filter: grayscale(0) contrast(1);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .text-outline-dark {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0, 0, 0, 0.2);
+        }
+
+        .bg-ivory { background-color: #f8f7f4; } /* Putih gading, lebih soft di mata */
+        .text-outline-dark {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(10, 10, 10, 0.3);
+        }
+
+        /* Efek Hover Video Mini */
+        .video-mini-card {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .video-mini-card:hover {
+            transform: translateY(-10px);
+        }
+
+
+        /* Stack Vertikal */
+        .accordion-vertical-stack {
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Menyesuaikan tinggi video di sampingnya */
+            gap: 8px;
+        }
+
+        .accordion-item-v {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            transition: flex 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Saat di-hover, baris ini membesar ke bawah */
+        .accordion-item-v:hover {
+            flex: 2.5;
+        }
+
+        .accordion-img-v {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.5);
+            transition: all 0.8s ease;
+        }
+
+        .accordion-item-v:hover .accordion-img-v {
+            filter: grayscale(0%) brightness(0.8);
+            transform: scale(1.05);
+        }
+
+        .text-behind {
+            z-index: -1;
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+
+        .about-img-container {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .about-img-container.aos-animate {
+            clip-path: inset(0% 0 0 0);
+        }
+
+        .accent-border {
+            border-color: rgba(184, 148, 95, 0.3);
+        }
+
+        /* Custom reveal untuk teks header about */
+        .reveal-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .reveal-content.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header About: Garis tipis transparan */
+        .header-about {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Tulisan Outline Putih */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Kotak Signature Baru (Anti-Nabrak) */
+        .signature-box {
+            background: #ffffff;
+            color: #0a0a0a;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .dark-glass {
+            background: rgba(10, 10, 10, 0.6); /* Hitam transparan */
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        
+    </style>
+</head>
+<body class="antialiased">
+    <div class="noise"></div>
+
+    <nav class="fixed w-full z-[100] flex justify-between items-center px-6 md:px-12 py-6 transition-all duration-500" id="navbar">
+        <div class="text-3xl serif italic font-bold tracking-tighter">L.</div>
+        <div class="flex space-x-8 text-[10px] uppercase tracking-[0.4em] font-medium">
+            <div class="relative group">
+                <a href="pictures.html" class="nav-link">Pictures</a>
+                <div class="absolute top-full left-0 mt-4 w-48 bg-[#0a0a0a] border border-white/5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-4 space-y-4">
+                    <a href="editorial.html" class="block hover:text-amber-500 transition">Editorial</a>
+                    <a href="commercial.html" class="block hover:text-amber-500 transition">Commercial</a>
+                    <a href="#" class="block hover:text-amber-500 transition">Documentary</a>
+                    <a href="#" class="block hover:text-amber-500 transition">Wedding</a>
+                </div>
+            </div>
+            <a href="about.html" class="nav-link border-b border-amber-500">Philosophy</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- <section id="about" class="relative py-40 bg-[#0a0a0a] overflow-hidden">
+        <div class="absolute top-20 left-10 text-[20rem] serif italic font-bold text-behind hidden lg:block select-none">
+            Essence
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+                
+                <div class="lg:col-span-6 space-y-12">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.6em] text-amber-500 font-bold mb-6 block" data-aos="fade-up">The Perspective</span>
+                        <h2 class="serif text-5xl md:text-7xl leading-[1.1]" data-aos="fade-up" data-aos-delay="100">
+                            Merekam jejak <br> <span class="italic text-outline">yang tak terlihat</span>
+                        </h2>
+                    </div>
+
+                    <div class="space-y-8 text-gray-400 font-light leading-relaxed tracking-wide text-lg" data-aos="fade-up" data-aos-delay="200">
+                        <p>
+                            Bagi saya, kamera bukan sekadar alat teknis. Ia adalah perpanjangan dari intuisi. Di balik setiap jepretan, ada upaya untuk menangkap <span class="text-white italic">"le petit mort"</span>—kematian kecil dari sebuah momen yang tidak akan pernah terulang kembali.
+                        </p>
+                        <p>
+                            Berdomisili di Jakarta, karya saya banyak mengeksplorasi kontras antara kesunyian manusia di tengah hiruk-pikuk urban. Saya percaya bahwa keindahan yang paling jujur seringkali ditemukan dalam ketidaksempurnaan.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-8 border-t accent-border pt-12" data-aos="fade-up" data-aos-delay="300">
+                        <div>
+                            <h4 class="serif text-3xl text-amber-500">08+</h4>
+                            <p class="text-[9px] uppercase tracking-widest text-gray-500 mt-2">Years of Vision</p>
+                        </div>
+                        <div>
+                            <h4 class="serif text-3xl text-amber-500">120+</h4>
+                            <p class="text-[9px] uppercase tracking-widest text-gray-500 mt-2">Global Projects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative">
+                    <div class="about-img-container shadow-2xl relative z-10" data-aos="fade">
+                        <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?q=80&w=2070" 
+                            class="w-full grayscale hover:grayscale-0 transition-all duration-1000 object-cover aspect-[3/4]" 
+                            alt="Artist Portrait">
+                    </div>
+                    
+                    <div class="absolute -bottom-10 -left-10 bg-amber-600/10 backdrop-blur-xl p-8 hidden md:block z-20 border border-white/5" data-aos="fade-up" data-aos-delay="400">
+                        <p class="serif italic text-xl text-white">"Cahaya tidak hanya menerangi, ia membentuk emosi."</p>
+                        <div class="mt-4 flex items-center gap-4">
+                            <div class="h-px w-8 bg-amber-500"></div>
+                            <span class="text-[9px] uppercase tracking-widest">A. Lumina</span>
+                        </div>
+                    </div>
+
+                    <div class="absolute top-10 -right-10 w-full h-full border accent-border -z-10 translate-x-4 translate-y-4" id="about-box"></div>
+                </div>
+
+            </div>
+        </div>
+    </section> -->
+
+    <section class="relative h-[65vh] overflow-hidden bg-black">
+        <div id="about-hero-bg" class="absolute inset-0 w-full h-[120%] bg-cover bg-center grayscale brightness-50" 
+            style="background-image: url('https://plus.unsplash.com/premium_photo-1674389991678-0836ca77c7f7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        </div>
+        
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+            <span class="text-[10px] uppercase tracking-[0.8em] text-amber-500 mb-4 block" data-aos="fade-down">Since 2018</span>
+            <h1 class="serif text-6xl md:text-9xl italic leading-none" data-aos="zoom-out" data-aos-duration="2000">
+                About <span class="text-outline">Lumina</span>
+            </h1>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#0a0a0a] to-transparent"></div>
+    </section>
+
+    <main class="bg-[#0a0a0a] mt-10 relative z-10">
+        <section id="philosophy" class="py-32 max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
+                
+                <div class="lg:col-span-5 relative">
+                    <div class="about-img-container shadow-2xl" data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1554080353-a576cf803bda?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                            class="w-full  object-cover aspect-[3/4]" 
+                            alt="Artist Portrait">
+                    </div>
+                    
+                    <!-- <div class="absolute -bottom-10 -right-10 bg-white text-black p-10 hidden md:block z-20 shadow-[-20px_20px_60px_rgba(0,0,0,0.8)]" 
+                        data-aos="fade-up" data-aos-delay="400">
+                        <p class="serif italic text-2xl leading-snug">"Cahaya tidak hanya menerangi, ia membentuk emosi."</p>
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="h-[1px] w-12 bg-black/20"></div>
+                            <span class="text-[10px] uppercase tracking-[0.4em] font-bold">A. Lumina</span>
+                        </div>
+                    </div> -->
+
+                    <div class="absolute -bottom-10 -right-10 dark-glass p-10 hidden md:block z-20 shadow-2xl" 
+                        data-aos="fade-up" 
+                        data-aos-delay="400">
+                        
+                        <p class="serif italic text-2xl leading-snug text-white max-w-[280px]">
+                            "Cahaya tidak hanya menerangi, ia membentuk emosi."
+                        </p>
+                        
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="h-[1px] w-12 bg-amber-500/50"></div>
+                            <span class="text-[10px] uppercase tracking-[0.4em] font-bold text-gray-300">
+                                A. Lumina
+                            </span>
+                        </div>
+
+                        <div class="absolute top-0 right-0 p-2">
+                            <div class="w-4 h-4 border-t border-r border-white/20"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-10 -left-10 w-full h-full border border-white -z-10" id="about-decor"></div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-12 lg:pt-10">
+                    <div class="space-y-8 text-gray-400 font-light leading-relaxed tracking-wide text-xl" data-aos="fade-up">
+                        <p class="text-white text-2xl serif italic">
+                            "Fotografi bagi saya adalah cara untuk berdialog dengan kesunyian."
+                        </p>
+                        <p>
+                            Di dunia yang bergerak begitu cepat, saya mencari celah untuk berhenti sejenak. Berdomisili di Jakarta, karya saya banyak mengeksplorasi kontras antara kesunyian manusia di tengah hiruk-pikuk urban.
+                        </p>
+                        <p>
+                            Saya tidak mencari kesempurnaan teknis, melainkan kejujuran emosional dalam setiap frame yang saya tangkap. Setiap bayangan punya cerita, dan setiap cahaya punya nada.
+                        </p>
+                    </div>
+
+                    <div class="pt-12 border-t border-white/5 space-y-6" data-aos="fade-up">
+                        <div class="flex justify-between items-center group cursor-help">
+                            <span class="serif text-2xl italic group-hover:text-amber-500 transition">Commercial Editorial</span>
+                            <span class="text-[9px] uppercase tracking-widest text-gray-600">High-End Fashion</span>
+                        </div>
+                        <div class="flex justify-between items-center group cursor-help">
+                            <span class="serif text-2xl italic group-hover:text-amber-500 transition">Documentary Film</span>
+                            <span class="text-[9px] uppercase tracking-widest text-gray-600">Human Stories</span>
+                        </div>
+                        <div class="flex justify-between items-center group cursor-help">
+                            <span class="serif text-2xl italic group-hover:text-amber-500 transition">Visual Art Direction</span>
+                            <span class="text-[9px] uppercase tracking-widest text-gray-600">Creative Strategy</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-[#0a0a0a] border-t border-white/5 py-24 px-10 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="serif text-6xl md:text-8xl italic mb-16" data-aos="fade-up">Available for <br>global projects.</h2>
+                <a href="mailto:hello@yoursite.com" class="inline-block text-xs uppercase tracking-[0.5em] text-amber-500 border-b border-amber-500/30 pb-4 hover:text-white hover:border-white transition-all duration-500">
+                    Establish a connection
+                </a>
+                <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 text-[10px] uppercase tracking-widest text-gray-600">
+                    <a href="#" class="hover:text-white">Instagram</a>
+                    <a href="#" class="hover:text-white">Behance</a>
+                    <a href="#" class="hover:text-white">Twitter</a>
+                    <a href="#" class="hover:text-white">LinkedIn</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    
+    <script>
+        // 1. Lenis Smooth Scroll
+        const lenis = new Lenis()
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // 2. AOS Init
+        AOS.init({ duration: 1200, once: false });
+
+        // 3. Advanced Parallax & Header Effect
+        const heroBg = document.getElementById('hero-bg');
+        const navbar = document.getElementById('navbar');
+
+       lenis.on('scroll', (e) => {
+            const scroll = e.animatedScroll;
+            
+            // Navbar effect (Konsisten)
+            if (scroll > 100) {
+                navbar.classList.add('bg-black/80', 'backdrop-blur-md', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-black/80', 'backdrop-blur-md', 'py-4');
+                navbar.classList.add('py-6');
+            }
+
+            // NEW: Parallax Hero About
+            const aboutHero = document.getElementById('about-hero-bg');
+            if(aboutHero) {
+                aboutHero.style.transform = `translateY(${scroll * 0.3}px)`;
+            }
+
+            // Parallax Border Dekorasi di samping foto
+            const aboutDecor = document.getElementById('about-decor');
+            if(aboutDecor) {
+                aboutDecor.style.transform = `translate(${scroll * 0.05}px, ${scroll * 0.02}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

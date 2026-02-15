@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Portfolio | Photographer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;400&display=swap');
+        
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        body { font-family: 'Inter', sans-serif; background-color: #fff; color: #1a1a1a; }
+        .serif { font-family: 'Bodoni Moda', serif; }
+
+        /* Gradient Accent Overlay */
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(20,20,20,0.5) 0%, rgba(184,148,95,0.1) 100%);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .group:hover .gradient-overlay {
+            background: linear-gradient(135deg, rgba(184,148,95,0.2) 0%, rgba(255,255,255,0) 100%);
+            backdrop-filter: brightness(1.1);
+        }
+
+        .img-reveal {
+            transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .group:hover .img-reveal { transform: scale(1.08); }
+
+        /* Text Stroke Effect */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(26, 26, 26, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed w-full z-50 flex justify-between items-center px-8 py-8 mix-blend-difference text-white">
+        <div class="text-2xl serif italic font-bold">A.</div>
+        <div class="hidden md:flex space-x-12 text-[10px] uppercase tracking-[0.4em]">
+            <a href="#work" class="hover:text-amber-200 transition">Works</a>
+            <a href="#about" class="hover:text-amber-200 transition">Perspective</a>
+            <a href="#contact" class="hover:text-amber-200 transition">Contact</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-black">
+        <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?q=80&w=2058&auto=format&fit=crop" 
+             class="absolute inset-0 w-full h-full object-cover opacity-50 scale-110" id="hero-bg" alt="Hero">
+        <div class="relative z-10 text-center text-white px-4">
+            <span class="block text-[10px] uppercase tracking-[0.8em] mb-6" data-aos="fade-down">Based in Jakarta</span>
+            <h1 class="serif text-7xl md:text-[10rem] leading-none italic font-light" data-aos="zoom-out" data-aos-duration="1500">
+                Lumina
+            </h1>
+        </div>
+    </section>
+
+    <section class="py-40 px-6 md:px-20 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="serif text-4xl md:text-7xl leading-[1.2] tracking-tight" data-aos="fade-up">
+                "Photography is not about <span class="text-outline">capturing what is seen</span>, but about revealing the <span class="italic underline underline-offset-8 decoration-1 decoration-amber-600/30">unspoken truth</span> within a single frame."
+            </h2>
+            <div class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-8 border-t border-gray-100 pt-10">
+                <p class="text-sm text-gray-400 uppercase tracking-widest leading-loose max-w-sm">
+                    Mendedikasikan setiap jepretan untuk keabadian. Menemukan keindahan dalam kesunyian dan detail yang sering terabaikan.
+                </p>
+                <div class="h-20 w-px bg-gray-200 hidden md:block"></div>
+                <p class="serif italic text-2xl text-gray-800">Visual Storyteller & Artist</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="pb-40 px-6 md:px-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-24">
+            
+            <div class="md:col-span-8 group cursor-pointer" data-aos="fade-up">
+                <div class="relative overflow-hidden aspect-[16/9]">
+                    <div class="absolute inset-0 gradient-overlay z-10"></div>
+                    <img src="https://plus.unsplash.com/premium_photo-1690820317332-b9729e6f8844?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                         class="w-full h-full object-cover img-reveal" alt="Work 1">
+                </div>
+                <div class="mt-8 flex justify-between items-end">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-widest text-amber-700 font-bold mb-2 block">— Editorial</span>
+                        <h3 class="serif text-4xl">Symmetry of Silence</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 md:mt-32 group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                <div class="relative overflow-hidden aspect-[3/4]">
+                    <div class="absolute inset-0 gradient-overlay z-10"></div>
+                    <img src="https://plus.unsplash.com/premium_photo-1711434824963-ca894373272e?q=80&w=715&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                         class="w-full h-full object-cover img-reveal" alt="Work 2">
+                </div>
+                <div class="mt-8">
+                    <span class="text-[9px] uppercase tracking-widest text-amber-700 font-bold mb-2 block">— Portrait</span>
+                    <h3 class="serif text-3xl">The Human Essence</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-black text-white py-32 px-10 text-center overflow-hidden">
+        <div class="relative z-10">
+            <h2 class="serif text-5xl md:text-8xl italic mb-16" data-aos="fade-up">Let's create legacy.</h2>
+            <a href="mailto:hello@yoursite.com" class="text-xs uppercase tracking-[0.5em] border-b border-white/30 pb-4 hover:border-white transition-all">Start a conversation</a>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    
+    <script>
+        // 1. Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // 2. Initialize AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // 3. Hero Parallax
+        lenis.on('scroll', (e) => {
+            const scroll = e.animatedScroll;
+            document.getElementById('hero-bg').style.transform = `scale(1.1) translateY(${scroll * 0.3}px)`;
+        })
+    </script>
+</body>
+</html>
